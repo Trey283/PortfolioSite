@@ -1,5 +1,11 @@
 // script.js - Troy Prado Jr. Portfolio Interaction System
 
+// Keep form handling in the local script so CSP can block inline handlers.
+document.getElementById('contactForm')?.addEventListener('submit', event => {
+  event.preventDefault();
+  alert('Message sent successfully!');
+});
+
 // ==========================================
 // 1. Mobile Hamburger Menu Toggle
 // ==========================================
@@ -163,6 +169,10 @@ filterTabs.forEach(tab => {
   const band = hero.querySelector('.tgh-band');
   // Each photo carries the headline shown while it's centred; `id` is its modal.
   const IMAGES = [
+    { src: 'images/nablanotes/launch-poster.jpg', id: 'nablanotes', tab: 'overview', title: 'NablaNotes Has Launched',
+      sub: 'Officially on the App Store for iPad &middot; Co-founded with Jhef' },
+    { src: 'images/featured/zip-launchpad.jpg', id: 'nablanotes', tab: 'zip', fit: 'contain', title: 'SDSU ZIP Launchpad',
+      sub: 'NablaNotes &middot; Selected as 1 of 21 teams from 220 applicants' },
     { src: 'images/featured/roboboat-crew-wide.jpg', id: 'roboboat', title: 'RoboBoat 2026',
       sub: 'Mechanical crew &middot; 7th Overall of 40+ teams &middot; 1st Best Website &middot; 3rd TDR' },
     { src: 'images/featured/robosub-team.jpg', id: 'robosub', title: 'RoboSub 2026',
@@ -232,6 +242,7 @@ filterTabs.forEach(tab => {
     const tiles = [];
     for (let t = 0; t < columns; t++) {
       const first = columns - 1 - t; // tiles numbered in the order they come on
+      const initialPhoto = ((first - Math.floor((columns - 1) / 2)) % IMAGES.length + IMAGES.length) % IMAGES.length;
       const tile = document.createElement('div');
       tile.className = 'tgh-tile';
       Object.assign(tile.style, {
@@ -239,7 +250,8 @@ filterTabs.forEach(tab => {
         top: `calc(${axis}% - ${u(0.5)})`,
         width: u(aspect),
         height: u(1),
-        animation: `tgh-orbit ${duration}s linear ${-t * speed}s infinite`
+        // An odd tile count needs a half-step offset to start with a centred photo.
+        animation: `tgh-orbit ${duration}s linear ${-(t + (columns % 2) / 2) * speed}s infinite`
       });
       const imgs = [];
       for (let k = 0; k < SLICES; k++) {
@@ -255,17 +267,20 @@ filterTabs.forEach(tab => {
         const img = document.createElement('img');
         img.alt = '';
         img.draggable = false;
-        img.src = IMAGES[first % IMAGES.length].src;
-        Object.assign(img.style, { left: u(-k * share), width: u(aspect), height: u(1) });
+        img.src = IMAGES[initialPhoto].src;
+        Object.assign(img.style, { left: u(-k * share), width: u(aspect), height: u(1), objectFit: IMAGES[initialPhoto].fit || 'cover' });
         slice.appendChild(img);
         imgs.push(img);
         tile.appendChild(slice);
       }
-      tile.photo = first % IMAGES.length;
+      tile.photo = initialPhoto;
       tile.addEventListener('animationiteration', e => {
         const lap = Math.round(e.elapsedTime / duration); // counts missed laps too
-        tile.photo = (lap * columns + first) % IMAGES.length;
-        imgs.forEach(img => { img.src = IMAGES[tile.photo].src; });
+        tile.photo = (lap * columns + initialPhoto) % IMAGES.length;
+        imgs.forEach(img => {
+          img.src = IMAGES[tile.photo].src;
+          img.style.objectFit = IMAGES[tile.photo].fit || 'cover';
+        });
       });
       tiles.push(tile);
     }
@@ -293,11 +308,12 @@ filterTabs.forEach(tab => {
     if (!best || best.photo === current) return;
     const first = current === -1;
     current = best.photo;
-    const { id, title: t, sub: s } = IMAGES[current];
+    const { id, tab, title: t, sub: s } = IMAGES[current];
     const apply = () => {
       title.textContent = t;
       sub.innerHTML = s;
       details.dataset.id = id;
+      details.dataset.tabId = tab || '';
       top.classList.remove('swapping');
     };
     clearTimeout(swapTimer);
@@ -638,23 +654,27 @@ const projectDetails = {
   },
   nablanotes: {
     title: "NablaNotes — AI-Powered STEM Note-Taking Platform",
-    category: "Founder & Full-Stack Engineer",
+    category: "Co-Founder & Full-Stack Engineer · App Store Launch",
     tabs: [
       {
         id: "overview",
         name: "Overview",
-        content: "Founded and engineered NablaNotes, an AI-powered STEM note-taking platform targeting community college students across San Diego. Architected and shipped the full product from concept to working beta using React, Vite, TanStack Start, and Supabase — including a real-time handwriting OCR pipeline powered by Gemini 2.5 Flash that converts handwritten equations into solved, graphed, and step-by-step explained results directly within the note canvas. NablaNotes is live on iPad through an open TestFlight beta at <a href='https://nablanotes.com' target='_blank' rel='noopener'>nablanotes.com</a>.",
+        content: "I co-founded NablaNotes with Jhef, and we've officially launched on the App Store for iPad. Built for STEM students, the app brings handwriting recognition, equation solving, graphing, and an AI tutor directly into the notebook. I work across the full stack, from the note canvas and AI integrations to cloud sync, payments, and native iOS deployment. <a href='https://apps.apple.com/app/nablanotes-math-stem-notes/id6804858781' target='_blank' rel='noopener noreferrer'>Download NablaNotes for iPad</a> or explore <a href='https://nablanotes.com' target='_blank' rel='noopener noreferrer'>nablanotes.com</a>.",
         highlights: [
+          { icon: "fa-rocket", title: "Officially Launched on the App Store", text: "NablaNotes is publicly available for iPad — write, solve, graph, and learn without leaving the page." },
+          { icon: "fa-users", title: "Co-Founded with Jhef", text: "Jhef and I co-founded NablaNotes to build a better workspace for STEM students." },
+          { icon: "fa-building-columns", title: "SDSU ZIP Launchpad — 21 of 220 Teams", text: "Our team was selected as one of 21 teams from 220 applicants to join San Diego State University's startup incubator." },
           { icon: "fa-layer-group", title: "Multi-Layer Local-First Persistence", text: "Built a localStorage → IndexedDB → Supabase cloud sync architecture ensuring zero data loss across sessions and devices." },
           { icon: "fa-robot", title: "AI Tutor System", text: "Designed contextual equation lookup, YouTube video recommendations, and Socratic chat — all grounded in the student's actual handwritten work via canvas region capture." },
           { icon: "fa-pen-nib", title: "Two-Canvas GPU-Composited Rendering", text: "Engineered pressure-sensitive stylus input, multi-page notebooks, custom template overlays, and real-time stroke timestamping synced to lecture audio." },
           { icon: "fa-puzzle-piece", title: "Chrome Extension", text: "Built and published a companion Chrome extension enabling cross-platform screenshot capture from any homework platform directly into the note canvas." },
-          { icon: "fa-credit-card", title: "Stripe Subscription Infrastructure", text: "Implemented role-based feature gating, a promo code system for tracking student acquisition by institution, and full payment flows." },
-          { icon: "fa-user-gear", title: "Sole Engineer — Full Stack", text: "Product, infrastructure, AI integrations, database schema, auth, payments, and Chrome extension — all solo." }
+          { icon: "fa-credit-card", title: "Stripe Subscription Infrastructure", text: "Implemented role-based feature gating, a promo code system for tracking student acquisition by institution, and full payment flows." }
         ],
-        images: [
-          { src: "images/nablanotes/solve.webp", label: "Write it. Circle it. Solved. — handwriting in, every step out, right beside the problem", class: "modal-soft-img" }
-        ]
+        video: {
+          src: "images/nablanotes/launch.mp4",
+          poster: "images/nablanotes/launch-poster.jpg",
+          label: "NablaNotes launch film — a closer look at solving, graphing, and learning on the page."
+        }
       },
       {
         id: "features",
@@ -679,14 +699,26 @@ const projectDetails = {
       {
         id: "stack",
         name: "Tech Stack",
-        content: "NablaNotes is built on a modern full-stack architecture optimized for real-time collaboration, offline-first reliability, and AI-augmented learning experiences. Every layer was designed and implemented solo — from database schema to edge functions to the native iOS build pipeline.",
+        content: "NablaNotes is built on a modern full-stack architecture optimized for real-time collaboration, offline-first reliability, and AI-augmented learning experiences. My engineering work spans the database schema, edge functions, note canvas, and native iOS build pipeline for the App Store release.",
         highlights: [
           { icon: "fa-code", title: "Frontend", text: "React · Vite · TanStack Start — component-driven canvas architecture with GPU-composited dual-layer rendering." },
           { icon: "fa-database", title: "Backend & Database", text: "Supabase · PostgreSQL — real-time subscriptions, row-level security, and cloud sync layered over local-first storage." },
           { icon: "fa-wand-magic-sparkles", title: "AI & OCR", text: "Gemini 2.5 Flash — handwriting OCR pipeline converting equations to solved, graphed, and step-by-step explained results." },
-          { icon: "fa-mobile-screen", title: "Mobile & Extensions", text: "Capacitor (iPad app, live in TestFlight beta) · Chrome Extensions API — cross-platform capture and native deployment." },
+          { icon: "fa-mobile-screen", title: "Mobile & Extensions", text: "Capacitor (iPad app, officially on the App Store) · Chrome Extensions API — cross-platform capture and native deployment." },
           { icon: "fa-dollar-sign", title: "Payments & Auth", text: "Stripe · Supabase Auth — subscription tiers, promo codes, and role-based feature gating." },
           { icon: "fa-flask", title: "Utilities", text: "Python · SymPy — server-side symbolic math processing for equation validation and step generation." }
+        ]
+      },
+      {
+        id: "zip",
+        name: "ZIP Launchpad",
+        content: "NablaNotes was selected for <a href='https://ziplaunchpad.sdsu.edu/' target='_blank' rel='noopener noreferrer'>SDSU's ZIP Launchpad</a> as one of 21 teams from 220 applicants. Joining the incubator is a milestone for Jhef and me as we build NablaNotes for STEM students and bring our app to the App Store.",
+        highlights: [
+          { icon: "fa-award", title: "1 of 21 Teams Selected", text: "Chosen from a pool of 220 applicant teams to join SDSU's ZIP Launchpad." },
+          { icon: "fa-lightbulb", title: "Building at SDSU", text: "ZIP Launchpad supports student founders with mentorship, structured advising, and hands-on resources to turn ideas into companies." }
+        ],
+        images: [
+          { src: "images/featured/zip-launchpad.jpg", label: "SDSU ZIP Launchpad cohort on campus — NablaNotes selected as one of 21 teams from 220 applicants." }
         ]
       }
     ]
@@ -797,12 +829,13 @@ document.querySelectorAll('.open-details-btn').forEach(btn => {
     // Inject title and category
     modalTitle.textContent = currentProjectData.title;
     modalCategory.textContent = currentProjectData.category;
+    const initialTab = currentProjectData.tabs.find(tab => tab.id === btn.dataset.tabId) || currentProjectData.tabs[0];
 
     // Build Tabs
     modalTabsContainer.innerHTML = '';
-    currentProjectData.tabs.forEach((tab, index) => {
+    currentProjectData.tabs.forEach(tab => {
       const tabBtn = document.createElement('button');
-      tabBtn.className = `modal-tab-btn ${index === 0 ? 'active' : ''}`;
+      tabBtn.className = `modal-tab-btn ${tab === initialTab ? 'active' : ''}`;
       tabBtn.setAttribute('data-tab-id', tab.id);
       tabBtn.textContent = tab.name;
       
@@ -817,8 +850,8 @@ document.querySelectorAll('.open-details-btn').forEach(btn => {
       modalTabsContainer.appendChild(tabBtn);
     });
 
-    // Inject first tab content by default
-    injectTabContent(currentProjectData.tabs[0]);
+    // Featured milestones can open their matching tab directly.
+    injectTabContent(initialTab);
 
     // Show Modal
     projectModal.classList.add('active');
@@ -829,6 +862,7 @@ document.querySelectorAll('.open-details-btn').forEach(btn => {
 // Function to inject specific Tab Content: text and highlights on the left,
 // an image viewer (main image + thumbnails, click to enlarge) on the right.
 function injectTabContent(tab) {
+  modalContentContainer.querySelector('video')?.pause();
   const highlightsHTML = (tab.highlights || []).length ? `
     <ul class="modal-highlights">
       ${tab.highlights.map(h => `
@@ -843,7 +877,16 @@ function injectTabContent(tab) {
     </ul>` : '';
 
   const images = tab.images || [];
-  const mediaHTML = images.length ? `
+  const mediaHTML = tab.video ? `
+    <div class="modal-media">
+      <figure class="modal-figure">
+        <video class="modal-launch-video" controls playsinline preload="none" poster="${tab.video.poster}" aria-label="${tab.video.label}">
+          <source src="${tab.video.src}" type="video/mp4" />
+          <a href="${tab.video.src}">Watch the NablaNotes launch film</a>.
+        </video>
+        <figcaption class="modal-figure-caption">${tab.video.label}</figcaption>
+      </figure>
+    </div>` : images.length ? `
     <div class="modal-media">
       <figure class="modal-figure">
         <button class="modal-figure-zoom" type="button" aria-label="View image full size">
@@ -862,7 +905,7 @@ function injectTabContent(tab) {
     </div>` : '';
 
   modalContentContainer.innerHTML = `
-    <div class="modal-layout ${images.length ? 'has-media' : ''}">
+    <div class="modal-layout ${images.length || tab.video ? 'has-media' : ''}">
       <div class="modal-text">
         <p class="modal-subsystem-desc">${tab.content}</p>
         ${highlightsHTML}
@@ -899,6 +942,7 @@ imageLightbox.addEventListener('click', closeLightbox);
 
 // Close Modal functions
 const closeModal = () => {
+  modalContentContainer.querySelector('video')?.pause();
   projectModal.classList.remove('active');
   document.body.style.overflow = ''; // Restore background scrolling
 };
