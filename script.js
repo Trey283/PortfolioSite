@@ -466,6 +466,55 @@ const projectDetails = {
       }
     ]
   },
+  me230bench: {
+    title: "ME230 Bench — Multisim-Compatible Circuit Simulator in the Browser",
+    category: "Main Contributor · JavaScript · WebAssembly · SPICE",
+    tabs: [
+      {
+        id: "overview",
+        name: "Overview",
+        content: "SDSU's ME 230 (Basics of Mechatronics) runs on NI Multisim 14, which only runs on Windows. As the main contributor, I built ME230 Bench, a circuit workspace that looks and works like Multisim but runs in any browser. It opens the professor's original <code>.ms14</code> files just as they were saved (schematic, wire colours, instrument panels and their last readings) and simulates them with ngspice, the industry SPICE engine, compiled to WebAssembly. The whole app is a single 3.3 MB HTML file that works offline. <a href='https://github.com/Trey283/me230-bench' target='_blank' rel='noopener noreferrer'>View the code on GitHub</a>.",
+        highlights: [
+          { icon: "fa-microchip", title: "Real SPICE, Fully Client-Side", text: "ngspice compiled to WebAssembly and bundled inline, so there's no server or install and every simulation stays on the device." },
+          { icon: "fa-file-zipper", title: "Reverse-Engineered .ms14 Format", text: "Decodes Multisim's binary container (signature, size header, PKWARE DCL compression) with a port of zlib's blast.c, byte-identical to the C reference on all 46 course files." },
+          { icon: "fa-bolt", title: "Real-Time Simulation", text: "One SPICE transient paused and resumed in slices, so instruments update live and switches flip mid-run with a keypress." },
+          { icon: "fa-wave-square", title: "15 Working Instruments", text: "Multimeters, function generators, oscilloscopes and a Bode plotter, plus faithful front panels for the Agilent 54622D, 33120A and 34401A and the Tektronix TDS 2024." },
+          { icon: "fa-code", title: "Arduino Co-Simulation", text: "A C-subset interpreter with Uno integer rules, Serial, Servo and Stepper runs the course sketches against the simulated circuit." },
+          { icon: "fa-lock", title: "Encrypted, Account-Free Saves", text: "Optional cloud lockers are encrypted with AES-256-GCM in the browser, so the server only ever stores ciphertext. No account needed, just a recovery code." }
+        ],
+        images: [
+          { src: "images/me230/desktop.png", label: "The Multisim-style workspace: menus, toolbars, Design Toolbox and a course RLC circuit", class: "modal-soft-img" },
+          { src: "images/me230/tektronix.png", label: "Tektronix TDS 2024 front panel running an FFT on channel 1", class: "modal-soft-img" },
+          { src: "images/me230/agilent.png", label: "Agilent 54622D scope with Quick Meas reading 60.0 Hz and 4.00 V peak-to-peak from a course file", class: "modal-soft-img" }
+        ]
+      },
+      {
+        id: "engineering",
+        name: "How It Works",
+        content: "The pipeline goes: .ms14 file → decoder → Multisim XML → an editable circuit model → a SPICE netlist → ngspice in WebAssembly → the instruments and Grapher. The design choices behind it: use a real SPICE engine rather than a homemade solver so answers match Multisim; open the professor's own files rather than make students redraw circuits; ship one self-contained page so it works anywhere, offline; and keep all simulation logic free of browser code so the tests run the exact same code as the page.",
+        highlights: [
+          { icon: "fa-diagram-project", title: "Netlist Converter", text: "Expands Multisim's SPICE template language and applies 14 compatibility rules between PSpice and ngspice, each one triggered by a real course file." },
+          { icon: "fa-bug", title: "Silent Bugs Caught", text: "Op-amps were being simulated disconnected (a pin named IN+ was read as IN), and ngspice reads the trailing A in 1.5e-5A as atto, not amps. Both were caught by checking against Multisim's own saved readings." },
+          { icon: "fa-shuffle", title: "Floating Nodes", text: "The browser build of ngspice ignores rshunt, so a node reached only through a capacitor read 12 V instead of 0. Fixed with explicit 1 TΩ shunts to ground, the way desktop SPICE does it." },
+          { icon: "fa-chart-line", title: "Analyses & Grapher", text: "Ten Multisim analyses (DC operating point, AC, transient, Fourier, parameter and temperature sweeps and more) with a Grapher that has cursors, zoom and CSV export." }
+        ],
+        images: [
+          { src: "images/me230/grapher.png", label: "Transient analysis in the Grapher View with both cursors and Multisim's readout table", class: "modal-soft-img" },
+          { src: "images/me230/lab6.png", label: "Lab 6: an Arduino sketch driving an L298N motor controller, with Serial Monitor output", class: "modal-soft-img" }
+        ]
+      },
+      {
+        id: "validation",
+        name: "Testing",
+        content: "Every Multisim file stores what its meters and scopes showed when it was saved. The test suite re-simulates each circuit and compares against those readings, which turned \"it looks right\" into \"it reads the same number.\"",
+        highlights: [
+          { icon: "fa-list-check", title: "390 Automated Checks", text: "74 unit, 101 simulation (through the real WebAssembly engine) and 215 in-browser end-to-end tests with Playwright." },
+          { icon: "fa-bullseye", title: "Matches Multisim", text: "All 46 course files match desktop ngspice to 2×10⁻⁴; 34 saved meter readings match to within two counts of the last digit; saved scope traces match to within 1% of peak." },
+          { icon: "fa-square-root-variable", title: "Checked Against Hand Solutions", text: "Homework, quiz and midterm review circuits are checked against their closed-form answers (RLC step responses, phasors, Fourier series)." }
+        ]
+      }
+    ]
+  },
   tensile: {
     title: "Tensile Strength Tester Application",
     category: "School & SHPE",
