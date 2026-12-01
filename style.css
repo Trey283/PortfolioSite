@@ -1395,6 +1395,15 @@ background-position: center top;
   line-height: 1.5;
 }
 
+.modal-launch-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background-color: var(--popover-bg);
+}
+
 .modal-thumbs {
   display: flex;
   flex-wrap: wrap;
