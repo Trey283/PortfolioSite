@@ -1,0 +1,134 @@
+{
+  "layouts": [
+    {
+      "direction": "timeline",
+      "scene": "intro",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "direction": "timeline",
+      "scene": "work",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "direction": "timeline",
+      "scene": "case-study",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "direction": "timeline",
+      "scene": "contact",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "direction": "timeline",
+      "scene": "intro",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "direction": "timeline",
+      "scene": "work",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "direction": "timeline",
+      "scene": "case-study",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "direction": "timeline",
+      "scene": "contact",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "direction": "timeline",
+      "scene": "intro",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "direction": "timeline",
+      "scene": "work",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "direction": "timeline",
+      "scene": "case-study",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "direction": "timeline",
+      "scene": "contact",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "direction": "timeline",
+      "scene": "intro",
+      "width": 1024,
+      "pass": true
+    },
+    {
+      "direction": "timeline",
+      "scene": "work",
+      "width": 1024,
+      "pass": true
+    },
+    {
+      "direction": "timeline",
+      "scene": "case-study",
+      "width": 1024,
+      "pass": true
+    },
+    {
+      "direction": "timeline",
+      "scene": "contact",
+      "width": 1024,
+      "pass": true
+    },
+    {
+      "direction": "timeline",
+      "scene": "intro",
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "direction": "timeline",
+      "scene": "work",
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "direction": "timeline",
+      "scene": "case-study",
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "direction": "timeline",
+      "scene": "contact",
+      "width": 1440,
+      "pass": true
+    }
+  ],
+  "interactions": [
+    "Chapter links navigate to real milestones; five source-backed milestones are present.",
+    "The RoboSub timeline entry opens the detailed frame and synchronizes the board.",
+    "All four directions and all four Journey frame controls work.",
+    "The supplied window reveal opens on scroll, resets off screen, and replays on return.",
+    "Journey playback advances through its four frames and loops correctly; reduced motion keeps timeline photos complete."
+  ],
+  "errors": [],
+  "requests": [],
+  "captures": []
+}

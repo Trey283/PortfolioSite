@@ -1,0 +1,62 @@
+{
+  "pass": true,
+  "distinctProjectImages": {
+    "nablanotes": 4,
+    "robosub": 4,
+    "roboboat": 4,
+    "me230bench": 4,
+    "monkeybot": 4,
+    "battlebot": 4,
+    "trapbar": 1,
+    "tensile": 3,
+    "leadership": 4,
+    "southcoast": 1,
+    "dumbrack": 1,
+    "sled": 1,
+    "rowmachine": 1,
+    "bench": 1,
+    "vintage": 2,
+    "shirt": 1,
+    "hoodie": 1
+  },
+  "nativeLinks": true,
+  "keyboard": true,
+  "embeddedNavigation": true,
+  "reversibleMorph": true,
+  "layouts": [
+    {
+      "width": 320,
+      "projects": 17,
+      "aligned": true,
+      "openAndClosed": true
+    },
+    {
+      "width": 390,
+      "projects": 17,
+      "aligned": true,
+      "openAndClosed": true
+    },
+    {
+      "width": 768,
+      "projects": 17,
+      "aligned": true,
+      "openAndClosed": true
+    },
+    {
+      "width": 1024,
+      "projects": 17,
+      "aligned": true,
+      "openAndClosed": true
+    },
+    {
+      "width": 1440,
+      "projects": 17,
+      "aligned": true,
+      "openAndClosed": true
+    }
+  ],
+  "interactions": [],
+  "errors": [],
+  "requests": [],
+  "captures": []
+}

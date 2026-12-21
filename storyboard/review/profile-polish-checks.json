@@ -1,0 +1,114 @@
+{
+  "pass": true,
+  "layouts": [
+    {
+      "width": 320,
+      "scene": "intro",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "scene": "work",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "scene": "case-study",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "scene": "contact",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "scene": "intro",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "scene": "work",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "scene": "case-study",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "scene": "contact",
+      "pass": true
+    },
+    {
+      "width": 768,
+      "scene": "intro",
+      "pass": true
+    },
+    {
+      "width": 768,
+      "scene": "work",
+      "pass": true
+    },
+    {
+      "width": 768,
+      "scene": "case-study",
+      "pass": true
+    },
+    {
+      "width": 768,
+      "scene": "contact",
+      "pass": true
+    },
+    {
+      "width": 1024,
+      "scene": "intro",
+      "pass": true
+    },
+    {
+      "width": 1024,
+      "scene": "work",
+      "pass": true
+    },
+    {
+      "width": 1024,
+      "scene": "case-study",
+      "pass": true
+    },
+    {
+      "width": 1024,
+      "scene": "contact",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "scene": "intro",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "scene": "work",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "scene": "case-study",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "scene": "contact",
+      "pass": true
+    }
+  ],
+  "interactions": [],
+  "errors": [],
+  "requests": [],
+  "captures": [],
+  "projectPages": 17,
+  "galleryImages": 52,
+  "unchangedOriginalPortrait": true,
+  "timelineAboveThreeColumnGrid": true,
+  "defaultConcept": "Journey"
+}

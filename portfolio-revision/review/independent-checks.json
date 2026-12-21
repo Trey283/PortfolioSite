@@ -1,0 +1,12 @@
+{
+  "layouts": 20,
+  "projectDetails": 17,
+  "interactions": [
+    "Three desktop rows; expand to17; collapse to9.",
+    "Correct page order; all three header photos; photo-to-project anchors; return navigation.",
+    "Embedded detail popup, mobile iframe sizing, and separate mobile actions.",
+    "Legacy URL, missing-project recovery, and four-frame looping playback."
+  ],
+  "errors": [],
+  "failedRequests": []
+}

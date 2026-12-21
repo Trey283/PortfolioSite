@@ -1,0 +1,16 @@
+{
+  "pass": true,
+  "slowImageRetainsCurrent": true,
+  "lastRequestedImageWins": true,
+  "retry": true,
+  "failedCover": true,
+  "emulatedSwipe": true,
+  "verticalScrollDoesNotToggle": true,
+  "outsideDismissal": true,
+  "demo": true,
+  "layouts": [],
+  "interactions": [],
+  "errors": [],
+  "requests": [],
+  "captures": []
+}

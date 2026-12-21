@@ -174,9 +174,9 @@ filterTabs.forEach(tab => {
     { src: 'images/featured/zip-launchpad.jpg', id: 'nablanotes', tab: 'zip', fit: 'contain', title: 'SDSU ZIP Launchpad',
       sub: 'NablaNotes &middot; Selected as 1 of 21 teams from 220 applicants' },
     { src: 'images/featured/roboboat-crew-wide.jpg', id: 'roboboat', title: 'RoboBoat 2026',
-      sub: 'Mechanical crew &middot; 7th Overall of 40+ teams &middot; 1st Best Website &middot; 3rd TDR' },
+      sub: 'Mechanical crew &middot; 7th overall of 37 teams &middot; Design documentation: 4th, ahead of MIT (5th) &middot; Top Website: tied with MIT' },
     { src: 'images/featured/robosub-team.jpg', id: 'robosub', title: 'RoboSub 2026',
-      sub: 'Co-lead &amp; lab manager &middot; 7th Overall &middot; 3rd Nationally &middot; Ahead of CMU, Cornell &amp; Duke &middot; Community Outreach Award' },
+      sub: 'Co-lead &amp; lab manager &middot; 9th worldwide &middot; 3rd among U.S. teams &middot; Community Outreach Award' },
     { src: 'images/featured/shpe-mesa.jpg', id: 'leadership', title: 'SHPE President',
       sub: 'San Diego Mesa College &middot; 1 yr Director of Outreach &amp; Membership &rarr; 1 yr President' }
   ];
@@ -334,14 +334,14 @@ const projectDetails = {
       {
         id: "overview",
         name: "Overview",
-        content: "A fully autonomous boat project where I spearheaded the 3D modeling, mechanical design, physical assembly, and electrical integration. I conducted extensive field testing and iterative hardware refinement to ensure obstacle course reliability and hardware durability in marine environments. Team Inspiration won 1st place for Best Website at RoboBoat 2026 — <a href='https://www.teaminspiration.global/crusader-mechanical-2026-1' target='_blank' rel='noopener'>check out the official team website</a>.",
+        content: "A fully autonomous boat project where I spearheaded the 3D modeling, mechanical design, physical assembly, and electrical integration. I conducted extensive field testing and iterative hardware refinement to ensure obstacle course reliability and hardware durability in marine environments. Team Inspiration tied with MIT for Top Website at RoboBoat 2026 — <a href='https://www.teaminspiration.global/crusader-mechanical-2026-1' target='_blank' rel='noopener'>check out the official team website</a>.",
         highlights: [
-          { icon: "fa-trophy text-yellow-500", title: "1st Place — Best Website", text: "recognized for the best team website among all competing teams at Roboboat 2026." },
-          { icon: "fa-award", title: "3rd Place — TDR (Technical Design Report)", text: "awarded for excellence in engineering documentation and design presentation." },
-          { icon: "fa-star", title: "Prefinalists — 7th Place Overall", text: "advanced to the prefinalist round out of an international field of 40+ teams, securing a top-tier ranking and outperforming elite global institutions, including MIT." }
+          { icon: "fa-trophy text-yellow-500", title: "Top Website — Tied with MIT", text: "RoboNation lists Team Inspiration and MIT as joint Top Website winners at RoboBoat 2026." },
+          { icon: "fa-award", title: "Outperformed MIT in Design Documentation", text: "Team Inspiration ranked 4th with 775.70 points, ahead of MIT in 5th with 773.90 points in the official RoboBoat 2026 scoresheet." },
+          { icon: "fa-star", title: "7th Overall — 37 Teams", text: "Team Inspiration reports finishing 7th overall in RoboBoat 2026, an international competition with 37 teams from ten countries." }
         ],
         images: [
-          { src: "images/roboboat/awards.jpg", label: "Team Inspiration at RoboBoat 2026 — 1st Place Website, 3rd Place Design Documentation", class: "modal-parts-img" }
+          { src: "images/roboboat/awards.jpg", label: "Team Inspiration at the RoboBoat 2026 competition", class: "modal-parts-img" }
         ]
       },
       {
@@ -392,10 +392,10 @@ const projectDetails = {
       {
         id: "overview",
         name: "Overview",
-        content: "Served as co-lead and lab manager for Team Inspiration's RoboSub 2026 campaign. Spearheaded deep bill-of-materials and parts list creation across all vehicle subsystems, and managed lab organization by meticulously documenting the physical location of every component and tool — keeping the team efficient and build-ready at all times. At the international RoboSub competition in July 2026, Team Inspiration designed and deployed our AUV poolside, solving complex engineering challenges in real time and finishing 7th overall and 3rd nationally — ahead of powerhouse programs like IIT Bombay (8th), Carnegie Mellon University (9th), Ivy League Cornell University (11th), and Duke University (16th).",
+        content: "Served as co-lead and lab manager for Team Inspiration's RoboSub 2026 campaign. Spearheaded deep bill-of-materials and parts list creation across all vehicle subsystems, and managed lab organization by meticulously documenting the physical location of every component and tool — keeping the team efficient and build-ready at all times. At the international RoboSub competition in July 2026, Team Inspiration designed and deployed our AUV poolside, solving complex engineering challenges in real time and finishing 9th worldwide and 3rd among U.S. teams, according to the team’s published account. RoboNation lists 58 teams from nine countries and recognizes Team Inspiration with its Community & Outreach Award.",
         highlights: [
-          { icon: "fa-trophy text-yellow-500", title: "7th Place Overall — 3rd Nationally", text: "finished 7th overall out of an international field at RoboSub 2026, and 3rd among U.S. teams." },
-          { icon: "fa-ranking-star", title: "Outperformed CMU, IIT Bombay, Cornell & Duke", text: "placed above IIT Bombay (8th, 2,148 pts), Carnegie Mellon University (9th, 2,498 pts), Ivy League Cornell University (11th, 2,252 pts) and Duke University (16th, 1,778 pts) in the final standings." },
+          { icon: "fa-trophy text-yellow-500", title: "9th Worldwide — 3rd Among U.S. Teams", text: "Team Inspiration reports these placements for its RoboSub 2026 campaign." },
+          { icon: "fa-ranking-star", title: "58 Teams, Nine Countries", text: "RoboNation records a broad international field of university and independent robotics teams at RoboSub 2026." },
           { icon: "fa-hand-holding-heart", title: "Community Outreach Award", text: "recognized for Team Inspiration's STEM engagement efforts." },
           { icon: "fa-folder-open", title: "Strategic Navigation", text: "Created a master document covering all parts, tools, tasks, and deadlines to onboard new members rapidly." }
         ],
@@ -467,13 +467,13 @@ const projectDetails = {
     ]
   },
   me230bench: {
-    title: "ME230 Bench — Multisim-Compatible Circuit Simulator in the Browser",
+    title: "OpenSim — Multisim-Compatible Circuit Simulator in the Browser",
     category: "Main Contributor · JavaScript · WebAssembly · SPICE",
     tabs: [
       {
         id: "overview",
         name: "Overview",
-        content: "SDSU's ME 230 (Basics of Mechatronics) runs on NI Multisim 14, which only runs on Windows. As the main contributor, I built ME230 Bench, a circuit workspace that looks and works like Multisim but runs in any browser. It opens the professor's original <code>.ms14</code> files just as they were saved (schematic, wire colours, instrument panels and their last readings) and simulates them with ngspice, the industry SPICE engine, compiled to WebAssembly. The whole app is a single 3.3 MB HTML file that works offline. <a href='https://github.com/Trey283/me230-bench' target='_blank' rel='noopener noreferrer'>View the code on GitHub</a>.",
+        content: "SDSU's ME 230 (Basics of Mechatronics) runs on NI Multisim 14, which only runs on Windows. As the main contributor, I built OpenSim, a circuit workspace that looks and works like Multisim but runs in any browser. It opens the professor's original <code>.ms14</code> files just as they were saved (schematic, wire colours, instrument panels and their last readings) and simulates them with ngspice, the industry SPICE engine, compiled to WebAssembly. The whole app is a single 3.3 MB HTML file that works offline. <a href='https://github.com/Trey283/me230-bench' target='_blank' rel='noopener noreferrer'>View the code on GitHub</a>.",
         highlights: [
           { icon: "fa-microchip", title: "Real SPICE, Fully Client-Side", text: "ngspice compiled to WebAssembly and bundled inline, so there's no server or install and every simulation stays on the device." },
           { icon: "fa-file-zipper", title: "Reverse-Engineered .ms14 Format", text: "Decodes Multisim's binary container (signature, size header, PKWARE DCL compression) with a port of zlib's blast.c, byte-identical to the C reference on all 46 course files." },
@@ -720,15 +720,20 @@ const projectDetails = {
           { icon: "fa-credit-card", title: "Stripe Subscription Infrastructure", text: "Implemented role-based feature gating, a promo code system for tracking student acquisition by institution, and full payment flows." }
         ],
         video: {
-          src: "images/nablanotes/launch.mp4",
-          poster: "images/nablanotes/launch-poster.jpg",
-          label: "NablaNotes launch film — a closer look at solving, graphing, and learning on the page."
+          src: "images/nablanotes/demo.mp4",
+          poster: "images/nablanotes/demo-poster.jpg",
+          label: "NablaNotes — full product demo · 2:04."
         }
       },
       {
         id: "features",
         name: "Product Features",
         content: "Fewer tabs, better work: everything a STEM student would open a browser for, on the page they're already writing on. Each feature reads the student's own handwriting, so nothing gets retyped.",
+        video: {
+          src: "images/nablanotes/matrix-demo.mp4",
+          poster: "images/nablanotes/matrix-demo-poster.jpg",
+          label: "Handwritten matrix → RREF → the solution inserted into the notes."
+        },
         highlights: [
           { icon: "fa-calculator", title: "Handwritten Equation Solving", text: "Circle any handwritten equation and get the solution with every step shown beside the problem." },
           { icon: "fa-robot", title: "Context-Aware AI Tutor", text: "The tutor already sees the equation on the page — no copying problems into a chat window or explaining what class you're in." },
@@ -740,7 +745,6 @@ const projectDetails = {
           { src: "images/nablanotes/tutor.webp", label: "AI tutor answering questions about the student's handwritten integral", class: "modal-soft-img" },
           { src: "images/nablanotes/graphing.webp", label: "Graphing a handwritten function with Graph Settings", class: "modal-soft-img" },
           { src: "images/nablanotes/3d-graphing-still.webp", label: "3D surface graphing", class: "modal-soft-img" },
-          { src: "images/nablanotes/matrix.webp", label: "Handwritten matrix reduced to RREF", class: "modal-soft-img" },
           { src: "images/nablanotes/vectors.webp", label: "Dot and cross products from handwritten vectors", class: "modal-soft-img" },
           { src: "images/nablanotes/cross-device.webp", label: "Homework page captured on a laptop, annotated on the iPad", class: "modal-soft-img" }
         ]
@@ -926,22 +930,21 @@ function injectTabContent(tab) {
     </ul>` : '';
 
   const images = tab.images || [];
-  const mediaHTML = tab.video ? `
-    <div class="modal-media">
+  // A tab can show a demo and a photo gallery together; neither replaces the other.
+  const videoHTML = tab.video ? `
       <figure class="modal-figure">
         <video class="modal-launch-video" controls playsinline preload="none" poster="${tab.video.poster}" aria-label="${tab.video.label}">
           <source src="${tab.video.src}" type="video/mp4" />
-          <a href="${tab.video.src}">Watch the NablaNotes launch film</a>.
+          <a href="${tab.video.src}">Watch the NablaNotes demo</a>.
         </video>
         <figcaption class="modal-figure-caption">${tab.video.label}</figcaption>
-      </figure>
-    </div>` : images.length ? `
-    <div class="modal-media">
+      </figure>` : '';
+  const imagesHTML = images.length ? `
       <figure class="modal-figure">
         <button class="modal-figure-zoom" type="button" aria-label="View image full size">
           <img src="${images[0].src}" alt="${images[0].label}" class="modal-figure-img" />
         </button>
-        <figcaption class="modal-figure-caption">${images[0].label}</figcaption>
+        <figcaption class="modal-figure-caption modal-image-caption">${images[0].label}</figcaption>
       </figure>
       ${images.length > 1 ? `
         <div class="modal-thumbs">
@@ -950,8 +953,8 @@ function injectTabContent(tab) {
               <img src="${img.src}" alt="" />
             </button>
           `).join('')}
-        </div>` : ''}
-    </div>` : '';
+      </div>` : ''}` : '';
+  const mediaHTML = videoHTML || imagesHTML ? `<div class="modal-media">${videoHTML}${imagesHTML}</div>` : '';
 
   modalContentContainer.innerHTML = `
     <div class="modal-layout ${images.length || tab.video ? 'has-media' : ''}">
@@ -965,7 +968,8 @@ function injectTabContent(tab) {
   modalContentContainer.closest('.modal-content').scrollTop = 0; // desktop: content pane scrolls
 
   const mainImg = modalContentContainer.querySelector('.modal-figure-img');
-  const caption = modalContentContainer.querySelector('.modal-figure-caption');
+  // Thumbnail changes belong to the image caption, leaving the demo caption intact.
+  const caption = modalContentContainer.querySelector('.modal-image-caption');
   modalContentContainer.querySelectorAll('.modal-thumb').forEach(thumb => {
     thumb.addEventListener('click', () => {
       const img = images[thumb.dataset.index];

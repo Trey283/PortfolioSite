@@ -1,0 +1,122 @@
+{
+  "pass": true,
+  "independentEffects": true,
+  "urls": true,
+  "replay": true,
+  "scrollReentry": true,
+  "reducedMotion": true,
+  "emulatedTouch": true,
+  "embeddedChoicePreserved": true,
+  "projectNavigation": true,
+  "layouts": [
+    {
+      "width": 320,
+      "mode": "windows",
+      "columns": 1,
+      "rows": 9,
+      "aligned": true
+    },
+    {
+      "width": 320,
+      "mode": "morph",
+      "columns": 1,
+      "rows": 9,
+      "aligned": true
+    },
+    {
+      "width": 320,
+      "mode": "still",
+      "columns": 1,
+      "rows": 9,
+      "aligned": true
+    },
+    {
+      "width": 390,
+      "mode": "windows",
+      "columns": 1,
+      "rows": 9,
+      "aligned": true
+    },
+    {
+      "width": 390,
+      "mode": "morph",
+      "columns": 1,
+      "rows": 9,
+      "aligned": true
+    },
+    {
+      "width": 390,
+      "mode": "still",
+      "columns": 1,
+      "rows": 9,
+      "aligned": true
+    },
+    {
+      "width": 768,
+      "mode": "windows",
+      "columns": 2,
+      "rows": 5,
+      "aligned": true
+    },
+    {
+      "width": 768,
+      "mode": "morph",
+      "columns": 2,
+      "rows": 5,
+      "aligned": true
+    },
+    {
+      "width": 768,
+      "mode": "still",
+      "columns": 2,
+      "rows": 5,
+      "aligned": true
+    },
+    {
+      "width": 1024,
+      "mode": "windows",
+      "columns": 3,
+      "rows": 3,
+      "aligned": true
+    },
+    {
+      "width": 1024,
+      "mode": "morph",
+      "columns": 3,
+      "rows": 3,
+      "aligned": true
+    },
+    {
+      "width": 1024,
+      "mode": "still",
+      "columns": 3,
+      "rows": 3,
+      "aligned": true
+    },
+    {
+      "width": 1440,
+      "mode": "windows",
+      "columns": 3,
+      "rows": 3,
+      "aligned": true
+    },
+    {
+      "width": 1440,
+      "mode": "morph",
+      "columns": 3,
+      "rows": 3,
+      "aligned": true
+    },
+    {
+      "width": 1440,
+      "mode": "still",
+      "columns": 3,
+      "rows": 3,
+      "aligned": true
+    }
+  ],
+  "interactions": [],
+  "errors": [],
+  "requests": [],
+  "captures": []
+}

@@ -1,0 +1,37 @@
+{
+  "pass": true,
+  "detailConsistency": true,
+  "alignedRows": true,
+  "originalBrandAsset": true,
+  "layouts": [
+    {
+      "width": 320,
+      "comparisonVerified": true,
+      "brandImageLoaded": true
+    },
+    {
+      "width": 390,
+      "comparisonVerified": true,
+      "brandImageLoaded": true
+    },
+    {
+      "width": 768,
+      "comparisonVerified": true,
+      "brandImageLoaded": true
+    },
+    {
+      "width": 1024,
+      "comparisonVerified": true,
+      "brandImageLoaded": true
+    },
+    {
+      "width": 1440,
+      "comparisonVerified": true,
+      "brandImageLoaded": true
+    }
+  ],
+  "interactions": [],
+  "errors": [],
+  "requests": [],
+  "captures": []
+}

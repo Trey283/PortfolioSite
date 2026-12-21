@@ -1404,6 +1404,10 @@ background-position: center top;
   background-color: var(--popover-bg);
 }
 
+.modal-media > .modal-figure + .modal-figure {
+  margin-top: 1.5rem;
+}
+
 .modal-thumbs {
   display: flex;
   flex-wrap: wrap;

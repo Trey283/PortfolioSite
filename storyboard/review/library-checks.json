@@ -1,0 +1,135 @@
+{
+  "layouts": [
+    {
+      "direction": "portfolio",
+      "scene": "intro",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "direction": "portfolio",
+      "scene": "work",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "direction": "portfolio",
+      "scene": "case-study",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "direction": "portfolio",
+      "scene": "contact",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "direction": "portfolio",
+      "scene": "intro",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "direction": "portfolio",
+      "scene": "work",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "direction": "portfolio",
+      "scene": "case-study",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "direction": "portfolio",
+      "scene": "contact",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "direction": "portfolio",
+      "scene": "intro",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "direction": "portfolio",
+      "scene": "work",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "direction": "portfolio",
+      "scene": "case-study",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "direction": "portfolio",
+      "scene": "contact",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "direction": "portfolio",
+      "scene": "intro",
+      "width": 1024,
+      "pass": true
+    },
+    {
+      "direction": "portfolio",
+      "scene": "work",
+      "width": 1024,
+      "pass": true
+    },
+    {
+      "direction": "portfolio",
+      "scene": "case-study",
+      "width": 1024,
+      "pass": true
+    },
+    {
+      "direction": "portfolio",
+      "scene": "contact",
+      "width": 1024,
+      "pass": true
+    },
+    {
+      "direction": "portfolio",
+      "scene": "intro",
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "direction": "portfolio",
+      "scene": "work",
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "direction": "portfolio",
+      "scene": "case-study",
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "direction": "portfolio",
+      "scene": "contact",
+      "width": 1440,
+      "pass": true
+    }
+  ],
+  "interactions": [
+    "Nine cards form three desktop rows; Show more expands to all 17; Show fewer restores nine.",
+    "All 17 View more destinations show the correct project and existing detail content.",
+    "Projects sit after the featured story and before contact; detail back links return to the library; all three header photos remain.",
+    "Embedded View more opens a project preview without replacing the storyboard.",
+    "Mobile library and detail layouts fit; unknown projects have a return path; old timeline links open the updated concept.",
+    "The revised four-frame sequence plays in page order and loops."
+  ],
+  "errors": [],
+  "requests": [],
+  "captures": []
+}

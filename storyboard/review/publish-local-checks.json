@@ -1,0 +1,48 @@
+{
+  "pass": true,
+  "url": "http://127.0.0.1:4176",
+  "layouts": [
+    {
+      "width": 320,
+      "fullPortfolio": true,
+      "timeline": 5,
+      "morphCards": 9,
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "fullPortfolio": true,
+      "timeline": 5,
+      "morphCards": 9,
+      "noOverflow": true
+    },
+    {
+      "width": 768,
+      "fullPortfolio": true,
+      "timeline": 5,
+      "morphCards": 9,
+      "noOverflow": true
+    },
+    {
+      "width": 1024,
+      "fullPortfolio": true,
+      "timeline": 5,
+      "morphCards": 9,
+      "noOverflow": true
+    },
+    {
+      "width": 1440,
+      "fullPortfolio": true,
+      "timeline": 5,
+      "morphCards": 9,
+      "noOverflow": true
+    }
+  ],
+  "interactions": [
+    "Header jumps, project details, both demo metadata, return to homepage, 9/17 expansion, hidden project links, all 17 detail routes, and résumé pass.",
+    "Index alias opens the public site; separate review board embeds its preview under the production CSP."
+  ],
+  "errors": [],
+  "requests": [],
+  "captures": []
+}

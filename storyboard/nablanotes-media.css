@@ -1,0 +1,35 @@
+.nablanotes-video {
+  margin: 0;
+}
+
+.nablanotes-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #f4f3ed;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.nablanotes-video figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.nablanotes-video figcaption span:last-child {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-full {
+  margin-bottom: clamp(32px, 5vw, 64px);
+}
+
+.demo-matrix {
+  margin: 24px 0 32px;
+}
