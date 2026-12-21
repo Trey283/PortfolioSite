@@ -1,0 +1,21 @@
+{
+  "pass": true,
+  "openFaces": [
+    320,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "keyboard": true,
+  "emulatedTouch": true,
+  "embeddedNavigation": true,
+  "scrollReentry": true,
+  "liveReducedMotion": true,
+  "demos": true,
+  "layouts": [],
+  "interactions": [],
+  "errors": [],
+  "requests": [],
+  "captures": []
+}

@@ -1,0 +1,46 @@
+{
+  "pass": true,
+  "layouts": [
+    {
+      "width": 320,
+      "timelinePresent": true,
+      "initialCards": 9,
+      "anchors": true,
+      "hiddenProjectReveal": true,
+      "keyboardFocus": true
+    },
+    {
+      "width": 390,
+      "timelinePresent": true,
+      "initialCards": 9,
+      "anchors": true,
+      "hiddenProjectReveal": true,
+      "keyboardFocus": true
+    },
+    {
+      "width": 768,
+      "timelinePresent": true,
+      "initialCards": 9,
+      "anchors": true,
+      "hiddenProjectReveal": true,
+      "keyboardFocus": true
+    },
+    {
+      "width": 1440,
+      "timelinePresent": true,
+      "initialCards": 9,
+      "anchors": true,
+      "hiddenProjectReveal": true,
+      "keyboardFocus": true
+    }
+  ],
+  "interactions": [],
+  "errors": [],
+  "requests": [],
+  "captures": [],
+  "deepLink": true,
+  "embeddedNavigation": true,
+  "embeddedKeyboardFocus": true,
+  "rtl": true,
+  "narrowReflow": true
+}

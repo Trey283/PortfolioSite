@@ -1,0 +1,122 @@
+/* The comparison changes the photo interaction, never the grid placement. */
+.gallery-comparison {
+  margin-block: -8px 28px;
+}
+.gallery-comparison-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.gallery-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+.gallery-choices button,
+.gallery-replay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+}
+.gallery-choices button[aria-pressed="true"] {
+  color: var(--accent-ink);
+  background: var(--accent);
+}
+.gallery-choices button:focus-visible,
+.gallery-replay:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.gallery-description {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.8;
+  margin-block-start: 12px;
+}
+.library-window-grid > .library-card > .group {
+  flex: none;
+}
+.library-window-grid [data-window] {
+  aspect-ratio: 16 / 10;
+}
+.library-window-grid [data-window] > div {
+  background: var(--photo-bg);
+}
+.library-window-grid #project-nablanotes [data-window] > div {
+  background: #173264;
+}
+.library-window-grid .window-image {
+  object-fit: contain;
+  transform: none;
+  transition: none;
+}
+.library-window-grid.gallery-mode-morph [data-window] {
+  height: 480px;
+  aspect-ratio: auto;
+}
+.library-window-grid .project-morph-card {
+  box-shadow: none;
+}
+@media (max-width: 639px) {
+  .gallery-choices {
+    width: 100%;
+    gap: 3px;
+    padding: 4px;
+  }
+  .gallery-choices button {
+    flex: 1;
+    padding-inline: 7px;
+    font-size: 0.75rem;
+  }
+  .gallery-replay {
+    padding-inline: 0;
+  }
+}
+
+/* The chosen morph style leads; alternate experiments stay out of the way. */
+.gallery-style-options {
+  margin-block-start: 14px;
+}
+.gallery-style-options > summary {
+  width: max-content;
+  max-width: 100%;
+  padding-block: 8px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.8;
+  cursor: pointer;
+}
+.gallery-style-options > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.gallery-style-options .gallery-comparison-bar {
+  margin-block-start: 10px;
+}
+.library-window-grid.gallery-mode-morph [data-window] > div {
+  background: transparent;
+}
+.library-window-grid.gallery-mode-morph
+  #project-nablanotes
+  [data-window]
+  > div {
+  background: transparent;
+}

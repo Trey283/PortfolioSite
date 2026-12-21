@@ -1,0 +1,27 @@
+{
+  "pass": true,
+  "layouts": [
+    {
+      "width": 320,
+      "fullWorkshopPhoto": true,
+      "timeline": true,
+      "projectGrid": true
+    },
+    {
+      "width": 390,
+      "fullWorkshopPhoto": true,
+      "timeline": true,
+      "projectGrid": true
+    },
+    {
+      "width": 1440,
+      "fullWorkshopPhoto": true,
+      "timeline": true,
+      "projectGrid": true
+    }
+  ],
+  "interactions": [],
+  "errors": [],
+  "requests": [],
+  "captures": []
+}

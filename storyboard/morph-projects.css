@@ -1,0 +1,114 @@
+.portfolio .project-morph-card {
+  font-family: Manrope, sans-serif;
+}
+.project-morph-card .rmc-slide {
+  object-fit: contain;
+  object-position: center;
+  background: #e8eeea;
+}
+.project-morph-card .rmc-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(7, 24, 21, 0.9),
+    rgba(7, 24, 21, 0.55) 28%,
+    rgba(7, 24, 21, 0.04) 50%,
+    rgba(7, 24, 21, 0.65) 76%,
+    rgba(7, 24, 21, 0.95)
+  );
+}
+.featured-project-caption {
+  padding-block-start: 17px;
+}
+.featured-project-caption h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.featured-project-caption h3 a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  min-height: 32px;
+}
+.featured-project-caption > p {
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.7;
+  margin-block-start: 4px;
+}
+.project-preview-points {
+  list-style: disc;
+  padding-inline-start: 16px;
+  margin-block: 11px 14px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.8;
+}
+.project-preview-points > li + li {
+  margin-block-start: 4px;
+}
+.results-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  color: var(--muted);
+  font-size: 0.6875rem;
+}
+@media (max-width: 639px) {
+  .portfolio .featured-projects {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+  .portfolio .featured-projects > li {
+    grid-column: 1;
+  }
+  .featured-project-caption h3 {
+    font-size: 0.9375rem;
+  }
+  .project-preview-points {
+    font-size: 0.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rmc-arrow,
+  .rmc-dot::before {
+    transition: none;
+  }
+}
+.window-grid-demo {
+  padding: 0 1.2vw 30vh;
+}
+.window-grid-demo header {
+  padding: 15vh 4vw 10vh;
+}
+.window-grid-demo h1 {
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+.window-grid-demo h1 span {
+  color: var(--muted);
+}
+.window-grid-demo header p,
+.reading-morph-demo > div > p {
+  color: var(--muted);
+  margin-block: 20px 30px;
+}
+.reading-morph-demo {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 40px 16px;
+}
+.reading-morph-demo > div {
+  min-width: 0;
+  width: 100%;
+  max-width: 460px;
+}
+.reading-morph-demo h1 {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  letter-spacing: -0.04em;
+}

@@ -1,0 +1,9 @@
+# Local dependencies, generated builds, and hosting-tool state.
+node_modules/
+dist/
+.netlify/
+.DS_Store
+*.tsbuildinfo
+.env
+.env.*
+!.env.example

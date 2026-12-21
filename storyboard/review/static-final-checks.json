@@ -1,0 +1,11 @@
+{
+  "pass": true,
+  "errors": [],
+  "httpErrors": [],
+  "checks": [
+    "17 projects, OpenSim first, 390px and 1440px without overflow",
+    "RoboBoat modal has verified design-document scores and website tie",
+    "Both demos load and play; tab/close pauses playback; thumbnails preserve video caption; lightbox dismisses independently",
+    "No JavaScript errors, local HTTP errors, or CSP violations"
+  ]
+}

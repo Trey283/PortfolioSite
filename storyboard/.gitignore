@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.DS_Store
+
+# Keep final evidence; leave iterative captures and failure diagnostics local.
+review/*.png
+review/*failure*.json
+!review/morph-finished-three-rows.png
+!review/morph-finished-open-1440.png
+!review/morph-finished-open-390.png
+!review/header-results-brand-desktop.png
+!review/header-nablanotes-brand-mobile.png

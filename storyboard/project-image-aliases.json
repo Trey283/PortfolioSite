@@ -1,0 +1,14 @@
+{
+  "./images/details/me230bench/tektronix.png": "./images/projects/tektronix.png",
+  "./images/details/monkeybot/main-action.jpg": "./images/projects/main-action.jpg",
+  "./images/details/battlebot/battlebot-2.jpg": "./images/projects/battlebot-2.jpg",
+  "./images/details/trapbar/trap_bar.jpg": "./images/projects/trap_bar.jpg",
+  "./images/details/tensile/tensile-tester-1.png": "./images/projects/tensile-tester-1.png",
+  "./images/details/leadership/shpe-leadership.jpg": "./images/projects/shpe-leadership.jpg",
+  "./images/details/dumbrack/dumbbell_rack.jpg": "./images/projects/dumbbell_rack.jpg",
+  "./images/details/sled/sled.jpg": "./images/projects/sled.jpg",
+  "./images/details/rowmachine/backrow-machine.jpg": "./images/projects/backrow-machine.jpg",
+  "./images/details/bench/bench_support.jpg": "./images/projects/bench_support.jpg",
+  "./images/details/shirt/Dress%20shirt%20DIY.webp": "./images/projects/Dress shirt DIY.webp",
+  "./images/details/hoodie/Fur%20hoodie.webp": "./images/projects/Fur hoodie.webp"
+}

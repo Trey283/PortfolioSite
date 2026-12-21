@@ -1,0 +1,19 @@
+{
+  "pass": true,
+  "timelineAboveGrid": true,
+  "milestones": 5,
+  "initialProjectCards": 9,
+  "desktopColumns": 3,
+  "widths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "timelineProjectLinks": true,
+  "headerProjectLinks": true,
+  "scrollReveal": true,
+  "reducedMotion": true,
+  "errors": [],
+  "failedRequests": []
+}

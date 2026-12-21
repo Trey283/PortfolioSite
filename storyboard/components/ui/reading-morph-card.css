@@ -1,0 +1,475 @@
+/* Shared once by all morph cards. Ghost layouts and live layers use the same
+   container queries so text measurements match the pixels drawn by the spring. */
+.rmc-card {
+  position: relative;
+  flex: none;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 22px;
+  contain: layout paint;
+  container-type: inline-size;
+  isolation: isolate;
+  background: #fff;
+  font-family: Geist, ui-sans-serif, system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  box-shadow:
+    0 20px 45px -28px #0006,
+    0 0 0 1px #0000000f;
+}
+.rmc-card *,
+.rmc-card *::before,
+.rmc-card *::after {
+  box-sizing: border-box;
+}
+.rmc-card img {
+  max-width: none;
+}
+.rmc-card:focus-visible {
+  outline: 3px solid #236b63;
+  outline-offset: -3px;
+}
+.rmc-ghost {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+}
+.rmc-ghost-a {
+  padding: 22px 24px;
+}
+.rmc-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.rmc-headtxt {
+  flex: 1;
+  min-width: 0;
+}
+.rmc-ghost-a .rmc-gstats {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(var(--rmc-stat-count, 4), minmax(0, 1fr));
+}
+.rmc-ghost-a .rmc-gstat {
+  padding: 0 10px 0 14px;
+}
+.rmc-ghost-a .rmc-gstats > div:first-child .rmc-gstat {
+  padding-left: 0;
+}
+.rmc-ghost-b {
+  padding: 7px;
+}
+.rmc-gframe {
+  flex: 1 1 auto;
+  min-height: 96px;
+}
+.rmc-body {
+  flex: none;
+  padding: 16px 12px 10px;
+}
+.rmc-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 16px;
+}
+.rmc-ghost-b .rmc-gstats {
+  display: flex;
+  gap: 17px;
+}
+.rmc-ghost-b .rmc-gbtn {
+  margin-left: auto;
+}
+.rmc-t {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+}
+.rmc-a {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  line-height: 1.3;
+  margin-top: 3px;
+}
+.rmc-ghost-b .rmc-a {
+  margin-top: 4px;
+}
+.rmc-syn {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 14px 0 0;
+  color: #516b62;
+  font-weight: 400;
+}
+.rmc-gs {
+  display: inline-block;
+  vertical-align: top;
+}
+.rmc-sv {
+  display: block;
+  font-size: 16.5px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.rmc-sl {
+  display: block;
+  font-size: 12px;
+  line-height: 1.3;
+  margin-top: 3px;
+  white-space: nowrap;
+}
+.rmc-gbtn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.rmc-ghost-a .rmc-gbtn {
+  height: 44px;
+  padding: 0 18px;
+}
+.rmc-ghost-b .rmc-gbtn {
+  height: 44px;
+  padding: 0 18px;
+}
+.rmc-live {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.rmc-ink > span {
+  display: block;
+}
+.rmc-ink > .rmc-inkd {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+}
+.rmc-inkl .rmc-t,
+.rmc-inkl .rmc-sv {
+  color: #fff;
+}
+.rmc-inkd .rmc-t,
+.rmc-inkd .rmc-sv {
+  color: #183c35;
+}
+.rmc-inkl .rmc-a {
+  color: #fffffff0;
+}
+.rmc-inkd .rmc-a {
+  color: #2a4540;
+}
+.rmc-inkl .rmc-sl {
+  color: #fffffff0;
+}
+.rmc-inkd .rmc-sl {
+  color: #516b62;
+}
+.rmc-div {
+  background: #ffffff47;
+}
+.rmc-frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  background: #1a1c1f;
+  z-index: 0;
+}
+.rmc-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.rmc-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    #0a0c0eaa 0%,
+    #0a0c0e00 38%,
+    #080a0c22 58%,
+    #080a0cdd 100%
+  );
+}
+.rmc-ctl {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.rmc-arrow {
+  position: absolute;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  border-radius: 999px;
+  border: 1px solid #ffffff80;
+  background: #142825cc;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.2s;
+}
+.rmc-arrow:hover {
+  background: #142825;
+}
+.rmc-arrow svg {
+  width: 16px;
+  height: 16px;
+}
+.rmc-dots {
+  display: flex;
+  flex: none;
+  gap: 2px;
+}
+.rmc-dot {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.rmc-dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #ffffff80;
+  transition: background-color 0.2s;
+}
+.rmc-dot[aria-current="true"]::before {
+  background: #fff;
+}
+.rmc-btn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 0;
+  padding: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: none;
+  z-index: 3;
+  text-decoration: none;
+}
+.rmc-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #ffffff24;
+  box-shadow: inset 0 0 0 1px #ffffff80;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.rmc-solid {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #f6f6f5, #dedede);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 0 0 1px #0000000f;
+}
+.rmc-bl {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.rmc-bl-l {
+  color: #fff;
+}
+.rmc-bl-d {
+  color: #183c35;
+}
+.rmc-btn:focus-visible,
+.rmc-arrow:focus-visible,
+.rmc-dot:focus-visible {
+  outline: 3px solid #2c8f80;
+  outline-offset: 3px;
+}
+.rmc-btnshadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  box-shadow: 0 10px 22px -8px #0005;
+  z-index: 2;
+}
+@container (max-width:340px) {
+  .rmc-ghost-a .rmc-gstats {
+    grid-template-columns: repeat(var(--rmc-stat-count, 4), auto);
+    justify-content: space-between;
+  }
+  .rmc-ghost-a .rmc-gstat {
+    padding: 0 0 0 8px;
+  }
+  .rmc-sv {
+    font-size: 14px;
+  }
+  .rmc-sl {
+    font-size: 10px;
+  }
+}
+@container (max-width:380px) {
+  .rmc-ghost-b .rmc-gbtn {
+    flex: 1 1 100%;
+    margin-left: 0;
+  }
+  .rmc-ghost-b .rmc-gstats {
+    gap: 12px;
+  }
+  .rmc-syn {
+    font-size: 12px;
+  }
+  .rmc-foot {
+    margin-top: 12px;
+  }
+}
+@container (max-width:380px) {
+  .rmc-head {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .rmc-headtxt {
+    flex-basis: 100%;
+  }
+  .rmc-ghost-a .rmc-gbtn {
+    padding: 0 14px;
+  }
+}
+/* Navigation overlays stay legible over both white diagrams and dark photos. */
+.rmc-frame {
+  touch-action: pan-y pinch-zoom;
+}
+.rmc-carousel-footer {
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 2px 5px 2px 8px;
+  border: 1px solid #ffffff4d;
+  border-radius: 9px;
+  background: #102d26ed;
+  color: #fff;
+}
+.rmc-photo-caption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.rmc-photo-caption > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rmc-photo-count {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  color: #ffffffb8;
+  font-size: 10px;
+}
+.rmc-media-feedback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 2;
+  padding: 16px;
+}
+.rmc-media-feedback > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: #102d26ed;
+  color: #fff;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.rmc-media-feedback p {
+  margin: 0;
+}
+.rmc-retry {
+  pointer-events: auto;
+  min-height: 44px;
+  padding: 5px 14px;
+  border: 1px solid #ffffff80;
+  border-radius: 99px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.rmc-retry:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.rmc-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

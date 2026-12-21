@@ -1,0 +1,245 @@
+{
+  "layouts": [
+    {
+      "theme": "fieldwork",
+      "scene": "intro",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "theme": "fieldwork",
+      "scene": "work",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "theme": "fieldwork",
+      "scene": "case-study",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "theme": "fieldwork",
+      "scene": "contact",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "theme": "systems",
+      "scene": "intro",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "theme": "systems",
+      "scene": "work",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "theme": "systems",
+      "scene": "case-study",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "theme": "systems",
+      "scene": "contact",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "theme": "studio",
+      "scene": "intro",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "theme": "studio",
+      "scene": "work",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "theme": "studio",
+      "scene": "case-study",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "theme": "studio",
+      "scene": "contact",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "theme": "fieldwork",
+      "scene": "intro",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "theme": "fieldwork",
+      "scene": "work",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "theme": "fieldwork",
+      "scene": "case-study",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "theme": "fieldwork",
+      "scene": "contact",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "theme": "systems",
+      "scene": "intro",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "theme": "systems",
+      "scene": "work",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "theme": "systems",
+      "scene": "case-study",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "theme": "systems",
+      "scene": "contact",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "theme": "studio",
+      "scene": "intro",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "theme": "studio",
+      "scene": "work",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "theme": "studio",
+      "scene": "case-study",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "theme": "studio",
+      "scene": "contact",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "theme": "fieldwork",
+      "scene": "intro",
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "theme": "fieldwork",
+      "scene": "work",
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "theme": "fieldwork",
+      "scene": "case-study",
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "theme": "fieldwork",
+      "scene": "contact",
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "theme": "systems",
+      "scene": "intro",
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "theme": "systems",
+      "scene": "work",
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "theme": "systems",
+      "scene": "case-study",
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "theme": "systems",
+      "scene": "contact",
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "theme": "studio",
+      "scene": "intro",
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "theme": "studio",
+      "scene": "work",
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "theme": "studio",
+      "scene": "case-study",
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "theme": "studio",
+      "scene": "contact",
+      "width": 1440,
+      "pass": true
+    }
+  ],
+  "interactions": [
+    "All three direction controls select the corresponding concept.",
+    "All four frame controls update the preview.",
+    "Mobile and desktop sizing and frame replay work.",
+    "Portfolio actions remain synchronized with the storyboard.",
+    "Full concepts have four sections, working anchor navigation, external links, and the existing resume.",
+    "Reduced motion keeps every header photo fully visible without scaling.",
+    "Playback advances all four scenes, loops, and stops at the end when Loop is off.",
+    "The board fits 390px and 320px; keyboard navigation starts with a skip link."
+  ],
+  "errors": [],
+  "requests": [],
+  "captures": [
+    "fieldwork-desktop.png",
+    "systems-desktop.png",
+    "studio-desktop.png",
+    "fieldwork-work.png",
+    "fieldwork-case-study.png",
+    "fieldwork-contact.png",
+    "board-desktop.png",
+    "fieldwork-mobile.png",
+    "systems-mobile.png",
+    "studio-mobile.png",
+    "board-mobile.png"
+  ]
+}
