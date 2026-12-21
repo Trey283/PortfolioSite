@@ -52,12 +52,18 @@ import "./morph-projects.css";
 import "./gallery-comparison.css";
 
 const params = new URLSearchParams(location.search);
+// The public entry always shows the complete approved portfolio. The review
+// board and its single-scene previews keep their own explicit HTML entries.
+const isPortfolioHome =
+  location.pathname.endsWith("/") || location.pathname.endsWith("/index.html");
 const requestedDirection =
   params.get("direction") === "timeline"
     ? "portfolio"
     : params.get("direction");
 const initialDirection: Direction =
-  directions.find((d) => d.id === requestedDirection)?.id ?? "portfolio";
+  isPortfolioHome
+    ? "portfolio"
+    : directions.find((d) => d.id === requestedDirection)?.id ?? "portfolio";
 const initialScene: Scene =
   scenes.find((s) => s.id === params.get("scene"))?.id ?? "intro";
 const embedded = params.get("embedded") === "1";
@@ -69,7 +75,7 @@ function Portfolio() {
     null,
   );
   const direction = initialDirection;
-  const all = params.get("flow") === "all";
+  const all = isPortfolioHome || params.get("flow") === "all";
   const go = (next: Scene, keyboard = false) => {
     setProjectTarget(null);
     if (all) {
@@ -121,7 +127,9 @@ function Portfolio() {
     return () => window.removeEventListener("hashchange", syncProjectHash);
   }, [all, direction]);
   useEffect(() => {
-    document.title = `Troy Prado Jr. — ${directions.find((d) => d.id === direction)?.name} concept`;
+    document.title = isPortfolioHome
+      ? "Troy Prado Jr. — Engineer & Builder"
+      : `Troy Prado Jr. — ${directions.find((d) => d.id === direction)?.name} concept`;
     const pause = () => {
       if (embedded)
         window.parent.postMessage(
@@ -499,10 +507,10 @@ function Portfolio() {
           </a>
         </footer>
       )}
-      {!embedded && (
+      {!embedded && !isPortfolioHome && (
         <a
           className="return-to-board"
-          href={`./index.html?direction=${direction}`}
+          href={`./storyboard.html?direction=${direction}`}
         >
           {" "}
           <ArrowLeft size={14} /> Storyboard
@@ -630,7 +638,7 @@ function Storyboard() {
         Skip to preview
       </a>
       <header className="board-header">
-        <a className="board-brand" href="./index.html">
+        <a className="board-brand" href="./storyboard.html">
           <span className="brand-mark">tp.</span>
           <span>Portfolio studies</span>
         </a>
@@ -832,8 +840,8 @@ function Storyboard() {
         </div>
       </main>
       <footer className="board-footer">
-        <span>Four directions. One engineer. Nothing published.</span>
-        <span>Your existing portfolio stays as it is.</span>
+        <span>Four directions. One engineer. Design review workspace.</span>
+        <a href="./">Open portfolio</a>
       </footer>
     </div>
   );
@@ -848,7 +856,7 @@ createRoot(document.getElementById("root")!).render(
     <ProjectPage
       direction={requestedDirection ? initialDirection : "portfolio"}
     />
-  ) : location.pathname.endsWith("preview.html") ? (
+  ) : isPortfolioHome || location.pathname.endsWith("preview.html") ? (
     <Portfolio />
   ) : (
     <Storyboard />

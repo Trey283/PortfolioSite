@@ -306,11 +306,13 @@ export function ProjectPage({ direction }: { direction: Direction }) {
   const gallery = getGalleryMode(
     new URLSearchParams(location.search).get("gallery"),
   );
-  const back = `./preview.html?direction=${direction}&flow=all&gallery=${gallery}#work`;
+  const back = direction === "portfolio"
+    ? `./?gallery=${gallery}#work`
+    : `./preview.html?direction=${direction}&flow=all&gallery=${gallery}#work`;
   useEffect(() => {
     document.title = project
       ? `${project.title} — Troy Prado Jr.`
-      : "Project preview — Troy Prado Jr.";
+      : "Project not found — Troy Prado Jr.";
   }, [project]);
   return (
     <div className={`portfolio theme-${direction} project-page`}>
@@ -407,7 +409,7 @@ export function ProjectPage({ direction }: { direction: Direction }) {
           </>
         ) : (
           <div className="project-not-found">
-            <h1>This project isn't in the preview.</h1>
+            <h1>Project not found.</h1>
             <p>Return to the project library to explore the available work.</p>
             <a href={back} className="primary-action">
               Browse projects <ArrowUpRight size={16} />
@@ -418,8 +420,8 @@ export function ProjectPage({ direction }: { direction: Direction }) {
       <footer className="portfolio-footer">
         <span>Troy Prado Jr.</span>
         <span>San Diego, California</span>
-        <a href="./index.html?direction=portfolio">
-          Design preview <ArrowUpRight size={14} />
+        <a href="./">
+          Home <ArrowUpRight size={14} />
         </a>
       </footer>
     </div>

@@ -1,5 +1,11 @@
 # Preview validation
 
+## Production homepage migration — December 21, 2026
+
+The public index now renders the full approved Journey portfolio. The review board moved to `storyboard.html`; normal project navigation returns to the homepage rather than a design preview. Public metadata is indexable, and the homepage has a canonical URL and sharing metadata. Netlify builds the `storyboard` directory with Node 22 and publishes only `dist` from the connected repository. All production assets are local; the CSP permits same-origin review framing.
+
+TypeScript/Vite build and local browser checks passed at 320, 390, 768, 1024, and 1440 pixels. Checks cover the full homepage, all five milestones, the aligned nine-card morph gallery, header project jumps, all 17 detail routes, both product videos' metadata, homepage return links, project expansion, a hidden-project deep link, résumé, the separate review board, and a normal-motion card opening. No browser exceptions or unexpected HTTP failures were observed. Evidence: `review/publish-local-checks.json`. Hosted preview and live checks are performed after the corresponding Netlify deployment is ready.
+
 ## Final commit review — December 21, 2026
 
 Both the approved `storyboard/` application and archived `portfolio-revision/` application passed their TypeScript/Vite production builds. The root static script passed `node --check script.js`; the final diff passed whitespace checks. Generated builds, dependencies, local hosting state, environment files, and iterative diagnostic captures are excluded from version control.

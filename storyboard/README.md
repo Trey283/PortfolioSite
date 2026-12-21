@@ -1,6 +1,6 @@
-# Portfolio storyboards
+# Portfolio application and design review
 
-An isolated design playground for Troy Prado Jr. The existing portfolio's HTML, styles, scripts, and hosting configuration are untouched. Nothing is deployed.
+The approved Journey design is the public portfolio. Netlify builds this directory using the root repository's `netlify.toml` and publishes `dist` when changes reach `main`. The previous static portfolio remains in the repository as an archive.
 
 ## Preview
 
@@ -10,9 +10,9 @@ npm install
 npm run dev -- --port 4175
 ```
 
-Open <http://127.0.0.1:4175>. Choose Fieldwork, Systems, Studio, or Journey; select one of four story frames; switch to mobile size; or play the optional looping sequence. Interacting with the embedded portfolio pauses playback. **Open full concept** shows the complete scrolling page in a separate tab.
+Open <http://127.0.0.1:4175/> for the full public portfolio. Open <http://127.0.0.1:4175/storyboard.html> for design review: choose Fieldwork, Systems, Studio, or Journey; select one of four story frames; switch to mobile size; or play the optional looping sequence. Interacting with the embedded portfolio pauses playback. **Open full concept** shows the complete scrolling page in a separate tab.
 
-Journey opens with Troy's name and existing workshop photograph, followed by linked RoboSub, RoboBoat, and NablaNotes photographs. It keeps the experience timeline and places the project library below it: opening → experience timeline → project library → contact. Nine aligned cards form three desktop rows, with alternate styles available in a collapsed comparison above them, with individual **View more** links and **Show more projects** for the remaining work. RoboSub, RoboBoat, and the other linked photographs/milestones jump to the matching card. Hidden targets expand automatically; keyboard jumps move focus to the destination. Open `?direction=portfolio&scene=case-study` for the timeline, `?direction=portfolio&scene=work` for the grid, or `preview.html?direction=portfolio&flow=all` for the whole page. Older `direction=timeline` links also open Journey.
+Journey opens with Troy's name and existing workshop photograph, followed by linked RoboSub, RoboBoat, and NablaNotes photographs. It keeps the experience timeline and places the project library below it: opening → experience timeline → project library → contact. Nine aligned cards form three desktop rows, with alternate styles available in a collapsed comparison above them, with individual **View more** links and **Show more projects** for the remaining work. RoboSub, RoboBoat, and the other linked photographs/milestones jump to the matching card. Hidden targets expand automatically; keyboard jumps move focus to the destination. On `preview.html`, use `?direction=portfolio&scene=case-study` for the timeline, `?direction=portfolio&scene=work` for the grid, or `?direction=portfolio&flow=all` for the whole page. Older `direction=timeline` preview links also open Journey. The homepage always shows the complete approved Journey design.
 
 The current briefs are [public/portfolio-prompt.md](public/portfolio-prompt.md) and [public/timeline-prompt.md](public/timeline-prompt.md). Both preserve the timeline with the project library further down the page.
 
@@ -25,7 +25,7 @@ The production preview is at <http://127.0.0.1:4176>. The build is self-containe
 
 ## Component integration
 
-The parent repository is a static HTML/CSS/JavaScript site. This preview adds a separate Vite application with React, TypeScript, Tailwind CSS 4, GSAP, `@gsap/react`, and Lucide icons. No React application, router, or build step is added to the parent portfolio.
+The parent repository retains the previous static HTML/CSS/JavaScript site. Production now uses this Vite application with React, TypeScript, Tailwind CSS 4, GSAP, `@gsap/react`, and Lucide icons. The root Netlify configuration builds this directory, publishes only `dist`, and applies the local-asset content security policy. Same-origin framing permits the separate review board to show its previews.
 
 - Reusable components: `components/ui/window-grid.tsx`, plus `components/ui/reading-morph-card.tsx` and its adjacent CSS.
 - Selected card design and interaction notes: [MORPH-CARDS.md](MORPH-CARDS.md).
@@ -40,6 +40,7 @@ The parent repository is a static HTML/CSS/JavaScript site. This preview adds a 
 - Three-row grid, details, and responsive layout: `project-library.css`.
 - Existing project content snapshot: `project-content.json`, sourced from the root `index.html` cards and `script.js` detail data.
 - Individual project entry point: `project.html`.
+- Public homepage: `index.html`; separate review board: `storyboard.html`; single-scene design previews: `preview.html`.
 - Content and `WindowItem[]` props: `data.ts`.
 - Styling and local font faces: `styles.css`.
 - Shared class utility: `lib/utils.ts`.

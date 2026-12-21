@@ -11,6 +11,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: fileURLToPath(new URL("index.html", import.meta.url)),
+        storyboard: fileURLToPath(new URL("storyboard.html", import.meta.url)),
         preview: fileURLToPath(new URL("preview.html", import.meta.url)),
         project: fileURLToPath(new URL("project.html", import.meta.url)),
         demo: fileURLToPath(new URL("demo.html", import.meta.url)),
