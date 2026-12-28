@@ -112,3 +112,48 @@
   font-size: clamp(1.8rem, 5vw, 3rem);
   letter-spacing: -0.04em;
 }
+/* Awards: accent-tinted trophy badges, so results stand out from the
+   descriptive bullets around them. */
+.award-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  list-style: none;
+  padding: 0;
+  margin-block: 12px 4px;
+}
+.award-badges > li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 8px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 11%, var(--catalog-card, #fff));
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.award-badges svg {
+  color: #b07d10;
+}
+.award-badges > li:first-child {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.award-badges > li:first-child svg {
+  color: #f3c94b;
+}
+.journey-card .award-badges {
+  margin-block: 18px 6px;
+}
+.project-detail-heading > .award-badges {
+  grid-column: 1 / -1;
+  margin-block: 0;
+}
+.project-detail-heading > .award-badges > li {
+  font-size: 0.8125rem;
+  padding: 7px 13px 7px 10px;
+}

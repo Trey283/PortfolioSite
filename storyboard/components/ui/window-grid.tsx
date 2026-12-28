@@ -2,6 +2,7 @@
 
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { mobileSrcSet } from "@/lib/utils";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   type CSSProperties,
@@ -260,6 +261,8 @@ export function WindowGrid({
                   ) : (
                     <img
                       src={it.src}
+                      srcSet={mobileSrcSet(it.src)}
+                      sizes="(max-width: 639px) 80vw, 40vw"
                       alt={it.alt}
                       loading={i < 3 ? "eager" : "lazy"}
                       decoding="async"

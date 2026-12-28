@@ -3,6 +3,8 @@ import { ArrowDown, ArrowLeft, ArrowUpRight, RotateCcw } from "lucide-react";
 import projectContent from "@/project-content.json";
 import type { Direction } from "@/data";
 import { NablaNotesVideo } from "./nablanotes-video";
+import { MobileDock } from "./mobile-dock";
+import { AwardBadges } from "./award-badges";
 import "@/nablanotes-media.css";
 import { projectPreviews } from "@/project-previews";
 import {
@@ -14,7 +16,9 @@ import { WindowGrid, type WindowItem } from "@/components/ui/window-grid";
 import ReadingMorphCard from "@/components/ui/reading-morph-card";
 
 type Project = (typeof projectContent)[number];
-const initialCount = 9;
+// Phones start with four cards (one column) so the library stays a short,
+// scannable list; "Show more projects" reveals the rest.
+const initialCount = matchMedia("(max-width: 639px)").matches ? 4 : 9;
 export type ProjectTarget = { id: string; keyboard: boolean };
 
 export function isProjectId(id: unknown): id is string {
@@ -192,6 +196,7 @@ export function ProjectLibrary({
                   </a>
                 </h3>
                 <p className="library-category">{project.preview.role}</p>
+                <AwardBadges awards={project.preview.awards} />
                 <ul className="project-preview-points">
                   {project.preview.highlights.map((point) => (
                     <li key={point}>{point}</li>
@@ -333,7 +338,7 @@ export function ProjectPage({ direction }: { direction: Direction }) {
         </nav>
       </header>
       <main id="project-main" className="project-detail">
-        <a href={back} className="back-link">
+        <a href={back} className="back-link" data-dock-start>
           <ArrowLeft size={15} /> Back to projects
         </a>
         {project ? (
@@ -344,6 +349,12 @@ export function ProjectPage({ direction }: { direction: Direction }) {
                 <p>{project.category}</p>
               </div>
               <p>{project.summary}</p>
+              <AwardBadges
+                awards={
+                  projectPreviews.find((item) => item.id === project.id)
+                    ?.preview.awards
+                }
+              />
             </div>
             {project.id === "nablanotes" ? (
               <NablaNotesVideo kind="full" />
@@ -398,7 +409,7 @@ export function ProjectPage({ direction }: { direction: Direction }) {
                 </div>
               </section>
             )}
-            <div className="project-detail-close">
+            <div className="project-detail-close" data-dock-stop>
               <a href={back} className="primary-action">
                 <ArrowLeft size={16} /> Back to all projects
               </a>
@@ -416,6 +427,16 @@ export function ProjectPage({ direction }: { direction: Direction }) {
             </a>
           </div>
         )}
+        <MobileDock
+          links={[
+            { href: back, label: "All projects" },
+            {
+              href: "mailto:troy.prado.jr@gmail.com",
+              label: "Let's talk",
+              primary: true,
+            },
+          ]}
+        />
       </main>
       <footer className="portfolio-footer">
         <span>Troy Prado Jr.</span>

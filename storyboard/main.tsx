@@ -32,6 +32,8 @@ import {
 import { ExperienceTimeline } from "@/components/experience-timeline";
 import { ProfileIntro } from "@/components/profile-intro";
 import { FeaturedProjects } from "@/components/featured-projects";
+import { MobileDock } from "@/components/mobile-dock";
+import { mobileSrcSet } from "@/lib/utils";
 import WindowGridDemo from "@/components/demo";
 import ReadingMorphDemo from "@/components/reading-morph-demo";
 import { getGalleryMode, isGalleryMode } from "@/gallery-options";
@@ -50,6 +52,7 @@ import "./journey.css";
 import "./profile.css";
 import "./morph-projects.css";
 import "./gallery-comparison.css";
+import "./mobile.css";
 
 const params = new URLSearchParams(location.search);
 // The public entry always shows the complete approved portfolio. The review
@@ -365,7 +368,7 @@ function Portfolio() {
       </section>
     );
   const contact = (
-    <section id="contact" className="contact-section">
+    <section id="contact" className="contact-section" data-dock-stop>
       <div className="contact-copy">
         <h2>
           Something
@@ -398,6 +401,9 @@ function Portfolio() {
       <figure className="contact-photo">
         <img
           src="./images/troy-working.jpg"
+          srcSet={mobileSrcSet("./images/troy-working.jpg")}
+          sizes="(max-width: 1023px) 50vw, 40vw"
+          loading="lazy"
           alt="Troy in the workshop using a saw to fabricate a component"
           width="1200"
           height="1600"
@@ -490,6 +496,15 @@ function Portfolio() {
           )
         ) : (
           views[scene]
+        )}
+        {isPortfolioHome && (
+          <MobileDock
+            links={[
+              { href: "#work", label: "Projects" },
+              { href: "./resume.pdf", label: "Résumé", external: true },
+              { href: "#contact", label: "Let's talk", primary: true },
+            ]}
+          />
         )}
       </main>
       {(all || scene === "contact") && (

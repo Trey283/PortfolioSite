@@ -1,6 +1,8 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { WindowGrid } from "@/components/ui/window-grid";
 import projectContent from "@/project-content.json";
+import { projectPreviews } from "@/project-previews";
+import { AwardBadges } from "@/components/award-badges";
 
 // Dates and contributions come from the existing portfolio. The app launch
 // stays a product milestone because its calendar date is not recorded there.
@@ -23,7 +25,6 @@ const milestones = [
     context: "Team Inspiration",
     description:
       "Helped design, integrate, and field-test an autonomous underwater vehicle, while organizing the lab, parts, and vehicle subsystems.",
-    result: "9th worldwide · 3rd among U.S. teams · Community & Outreach Award",
   },
   {
     id: "roboboat",
@@ -33,7 +34,6 @@ const milestones = [
     context: "Team Inspiration",
     description:
       "Designed, assembled, and wired an autonomous boat. Repeated tests on the water shaped the hardware and its reliability.",
-    result: "7th overall · Top Website, tied with MIT",
   },
   {
     id: "leadership",
@@ -87,6 +87,9 @@ const entries = milestones.map((milestone) => {
   return {
     ...milestone,
     href,
+    // RoboSub/RoboBoat results come from project-previews.ts as badges.
+    awards: projectPreviews.find((item) => item.id === milestone.id)?.preview
+      .awards,
     images: [
       { src: project.image, alt: project.alt, title: project.title, href },
     ],
@@ -167,7 +170,11 @@ export function ExperienceTimeline({
                   className="journey-window"
                   reveal={embedded ? "entrance" : "scroll"}
                 />
-                <p className="journey-result">{milestone.result}</p>
+                {milestone.awards ? (
+                  <AwardBadges awards={milestone.awards} />
+                ) : (
+                  <p className="journey-result">{milestone.result}</p>
+                )}
                 <a href={href} className="text-link">
                   Explore {milestone.name} <ArrowUpRight size={15} />
                 </a>

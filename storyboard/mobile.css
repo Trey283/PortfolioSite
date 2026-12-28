@@ -1,0 +1,100 @@
+/* Phone layer (≤639px), loaded last so it is the one place that decides what a
+   phone shows. Desktop and tablet are untouched. Principles:
+   - The header menu goes away; a bottom dock (components/mobile-dock.tsx)
+     carries Projects / Résumé / Let's talk in the thumb zone.
+   - Each project is introduced once in depth (the timeline). The featured
+     strip becomes a swipe row; repeated meta text is hidden.
+   - Graphics get shorter, never cropped: photos keep object-fit: contain. */
+
+.mobile-dock { display: none; }
+
+@media (max-width: 639px) {
+  /* Header: wordmark only. */
+  .theme-portfolio .portfolio-header { min-height: 64px; }
+  .theme-portfolio .portfolio-header nav { display: none; }
+
+  /* Bottom dock. */
+  .mobile-dock {
+    position: fixed; z-index: 30; inset-inline: 12px;
+    inset-block-end: calc(12px + env(safe-area-inset-bottom));
+    display: flex; gap: 6px; padding: 6px;
+    background: color-mix(in srgb, var(--paper, #f2f6f3) 86%, transparent);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: 0 8px 28px #0b2a2420;
+    transform: translateY(calc(100% + 24px)); opacity: 0;
+    transition: transform .32s var(--ease-out), opacity .2s ease;
+  }
+  .mobile-dock[data-shown="true"] { transform: none; opacity: 1; }
+  .mobile-dock a {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 46px; border-radius: 9px; font-size: .8125rem; font-weight: 600;
+    text-decoration: none; color: var(--ink);
+  }
+  .mobile-dock .dock-primary { background: var(--accent); color: var(--accent-ink); }
+
+  /* Opening: name beside a small (uncropped) portrait, so the intro and both
+     actions land on the first screen. */
+  .theme-portfolio .intro-section { padding-block-start: 22px; }
+  .profile-intro {
+    grid-template-columns: minmax(0, 1fr) 36%; column-gap: 16px; row-gap: 22px;
+    margin-block-end: 30px;
+  }
+  .profile-title { grid-column: 1; grid-row: 1; align-self: center; }
+  .profile-portrait { grid-column: 2; grid-row: 1; align-self: center; max-inline-size: none; }
+  .profile-body { grid-column: 1 / -1; grid-row: 2; }
+  .profile-title h1 { font-size: clamp(2.5rem, 12.5vw, 3.4rem); }
+  .profile-lead { font-size: 1rem; margin-block: 12px 0; }
+  .profile-role, .profile-context, .profile-portrait figcaption { display: none; }
+  .profile-actions { gap: 10px 20px; }
+
+  /* Featured projects: a swipe row of photos with title, role, and awards;
+     the results-source links live on the project pages. */
+  .portfolio .featured-projects {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin-inline: -23px; padding-inline: 23px; scroll-padding-inline: 23px;
+    scrollbar-width: none;
+  }
+  .portfolio .featured-projects::-webkit-scrollbar { display: none; }
+  .portfolio .featured-projects > li { flex: 0 0 78%; scroll-snap-align: start; }
+  .portfolio .featured-projects [data-window],
+  .portfolio .featured-projects > li:first-child [data-window] { height: 190px; }
+  .featured-project-caption { padding-block-start: 10px; }
+  .featured-project-caption .results-source { display: none; }
+  .profile-team-heading p { display: none; }
+  .intro-foot { display: none; }
+  .full-flow .intro-section { padding-block-end: 20px; }
+
+  /* Timeline: keep date, name, role, story, photo, result, and the link. */
+  .journey-project-links, .journey-reading-note,
+  .journey-contribution-label, .journey-contributions,
+  .journey-window .window-caption { display: none; }
+  .journey-heading { margin-block-end: 22px; }
+  .journey-heading h2 { font-size: 2.25rem; }
+  .journey-heading > p { margin-block-start: 12px; }
+  .journey-description { margin-block: 12px 16px; }
+  .journey-window [data-window] { aspect-ratio: 16 / 9; }
+  .journey-approach { padding-block: 22px; }
+
+  /* Library: no style switcher; cards are shorter; the morph card already
+     shows the title and role, so the body keeps only highlights + View more. */
+  .gallery-comparison { display: none; }
+  .library-heading h2 { font-size: 2.25rem; }
+  .library-heading { margin-block-end: 20px; }
+  .library-window-grid.gallery-mode-morph [data-window] { height: 400px; }
+  [data-gallery="morph"] .library-card-body h3,
+  [data-gallery="morph"] .library-category { display: none; }
+  .library-card-body { padding: 16px 20px 18px; }
+  .library-card .project-preview-points { margin-block-start: 0; }
+
+  /* Contact: the workshop photo already opens the page. */
+  .contact-photo { display: none; }
+  .contact-copy h2 { font-size: 2.75rem; }
+
+  /* Project pages: room for the dock under the closing actions. */
+  .project-page .portfolio-header nav { display: none; }
+  .project-detail-hero img { height: 200px; }
+}
+@media (max-width: 639px) and (prefers-reduced-motion: reduce) {
+  .mobile-dock { transition: none; }
+}

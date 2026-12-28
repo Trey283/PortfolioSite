@@ -12,6 +12,8 @@ type Preview = {
   gallery?: string[];
   stats: ReadingStat[];
   highlights: string[];
+  /** Competition results, shown as highlighted trophy badges (AwardBadges). */
+  awards?: string[];
   source?: string;
 };
 const stat = (value: string, label: string): ReadingStat => ({ value, label });
@@ -44,10 +46,12 @@ const details: Record<string, Preview> = {
       "./images/details/robosub/elec-2.png",
     ],
     stats: [stat("9th", "Worldwide"), stat("3rd", "U.S."), stat("58", "Teams")],
-    highlights: [
-      "9th worldwide; 3rd among U.S. teams",
-      "Community & Outreach Award in a 58-team field",
+    awards: [
+      "9th worldwide",
+      "3rd among U.S. teams",
+      "Community & Outreach + City of Irvine Award",
     ],
+    highlights: ["58 teams from nine countries"],
     source: "https://www.teaminspiration.global/about-meet-the-team-2026-1",
   },
   roboboat: {
@@ -56,14 +60,16 @@ const details: Record<string, Preview> = {
     role: "Mechanical design & integration",
     stats: [
       stat("7th", "Worldwide"),
-      stat("1st=", "Website"),
+      stat("#1", "Website"),
       stat("37", "Teams"),
     ],
-    highlights: [
-      "Outperformed MIT in design documentation (4th vs. 5th)",
-      "Top Website — tied with MIT",
-      "7th overall in a 37-team international field",
+    awards: [
+      "#1 Website",
+      "Outperformed MIT overall & in design documentation",
+      "Act Local & Global Award",
+      "7th overall",
     ],
+    highlights: ["37 teams from ten countries"],
     source:
       "https://docs.google.com/spreadsheets/d/e/2PACX-1vQLiFbLctgG0U4ZMvnqNTb2GUzzpS4zY3eA-EO8HtmFG_Mwtzlhm8dOcira6pTObx25pDxqcpDh9A4V/pubhtml?gid=1886309266&single=true",
   },

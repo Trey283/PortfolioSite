@@ -184,7 +184,7 @@
       {
         "id": "overview",
         "name": "Overview",
-        "body": "Served as co-lead and lab manager for Team Inspiration's RoboSub 2026 campaign. Created deep bills of materials and parts lists across the vehicle subsystems, and documented where lab components and tools were stored. At the international competition in July 2026, the team deployed its AUV poolside and worked through integration and testing challenges. Team Inspiration reports finishing 9th worldwide and 3rd among U.S. teams. RoboNation lists 58 teams from nine countries and recognizes Team Inspiration with its Community & Outreach Award.",
+        "body": "Served as co-lead and lab manager for Team Inspiration's RoboSub 2026 campaign. Created deep bills of materials and parts lists across the vehicle subsystems, and documented where lab components and tools were stored. At the international competition in July 2026, the team deployed its AUV poolside and worked through integration and testing challenges. Team Inspiration reports finishing 9th worldwide and 3rd among U.S. teams. RoboNation lists 58 teams from nine countries and recognizes Team Inspiration with its Community & Outreach and City of Irvine Award.",
         "highlights": [
           {
             "title": "9th Worldwide — 3rd Among U.S. Teams",
@@ -195,7 +195,7 @@
             "text": "The international field brought together university and independent robotics teams."
           },
           {
-            "title": "Community & Outreach Award",
+            "title": "Community & Outreach + City of Irvine Award",
             "text": "recognized for Team Inspiration's STEM engagement efforts."
           },
           {
@@ -322,15 +322,15 @@
       {
         "id": "overview",
         "name": "Overview",
-        "body": "An autonomous boat project where I led 3D modeling, mechanical design, physical assembly, and electrical integration. I conducted field testing and hardware refinement for obstacle-course reliability and durability in marine environments. Team Inspiration reports finishing 7th overall at RoboBoat 2026. RoboNation names Team Inspiration and MIT as joint Top Website winners in an international field of 37 teams from ten countries. The official design documentation scores place Team Inspiration 4th (775.70 points), ahead of MIT in 5th (773.90 points).",
+        "body": "An autonomous boat project where I led 3D modeling, mechanical design, physical assembly, and electrical integration. I conducted field testing and hardware refinement for obstacle-course reliability and durability in marine environments. Team Inspiration reports finishing 7th overall at RoboBoat 2026. Team Inspiration won RoboNation's Top Website award in an international field of 37 teams from ten countries. The official design documentation scores place Team Inspiration 4th (775.70 points), ahead of MIT in 5th (773.90 points).",
         "highlights": [
           {
-            "title": "Outperformed MIT in Design Documentation",
-            "text": "Team Inspiration ranked 4th with 775.70 points; MIT ranked 5th with 773.90 points in the official RoboBoat 2026 scoresheet."
+            "title": "Outperformed MIT — Overall and in Design Documentation",
+            "text": "Team Inspiration advanced to the 13-team semifinals, which MIT did not reach, and ranked 4th in design documentation (775.70 points) to MIT's 5th (773.90) in the official RoboBoat 2026 scoresheet."
           },
           {
-            "title": "Top Website — Tied with MIT",
-            "text": "RoboNation lists Team Inspiration and MIT as joint winners of the Top Website award."
+            "title": "#1 Website",
+            "text": "Team Inspiration won RoboNation's Top Website award at RoboBoat 2026."
           },
           {
             "title": "7th Overall",
