@@ -3,6 +3,7 @@
 import * as React from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import "./reading-morph-card.css";
+import { mobileSrcSet } from "@/lib/utils";
 
 export interface ReadingStat {
   value: string;
@@ -765,6 +766,10 @@ export default function ReadingMorphCard({
             }}
             className="rmc-slide"
             src={j === 0 || loadedScenes ? scene.src : undefined}
+            srcSet={
+              j === 0 || loadedScenes ? mobileSrcSet(scene.src) : undefined
+            }
+            sizes="(max-width: 639px) 90vw, 33vw"
             alt={j === current ? scene.alt : ""}
             aria-hidden={j === current ? undefined : true}
             width={1536}

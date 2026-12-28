@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit && vite build",
+    "build": "node scripts/check-mobile-media.mjs && tsc --noEmit && vite build",
+    "mobile-media": "./scripts/mobile-media.sh",
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {

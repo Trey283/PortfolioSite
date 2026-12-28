@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { WindowGrid, type WindowItem } from "@/components/ui/window-grid";
 import { featuredProjects } from "@/project-previews";
+import { AwardBadges } from "@/components/award-badges";
 
 const items: WindowItem[] = featuredProjects.map((project) => ({
   src: project.scenes[0].src,
@@ -26,6 +27,7 @@ export function FeaturedProjects() {
               </a>
             </h3>
             <p>{project.preview.role}</p>
+            <AwardBadges awards={project.preview.awards} />
             <ul className="project-preview-points">
               {project.preview.highlights.map((point) => (
                 <li key={point}>{point}</li>
